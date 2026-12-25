@@ -95,9 +95,9 @@ footer a{color:var(--mut)}
   header.top .wrap{gap:10px}
   header.top .btn{padding:10px 14px;font-size:15px}
   table.price{table-layout:fixed}
-  table.price td{padding:10px 8px;word-break:break-word}
+  table.price td{padding:10px 8px;word-break:normal;overflow-wrap:normal;hyphens:none}
   table.price td.p{white-space:normal;width:30%}
-  table.price td.n{width:24%;font-size:13px}
+  table.price td.n{width:30%;font-size:13px;padding:10px 6px}
   body{padding-bottom:70px}
   .ba img{height:180px}
 }
