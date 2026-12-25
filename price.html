@@ -54,13 +54,16 @@
 </div></footer>
 <nav class="mbar"><a class="m1" href="tel:+79209084777">Позвонить</a><a href="https://web.max.ru/146095168" target="_blank" rel="noopener">MAX</a><a href="yandexnavi://build_route_on_map?lat_to=56.155133&lon_to=40.406476">Маршрут</a></nav>
 <script>
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/shymilovstas@yandex.ru";
 document.addEventListener('submit', async (e) => {
   const f = e.target;
   if (!f.matches('form.lead')) return;
   e.preventDefault();
   const msg = document.getElementById('formmsg');
   const data = Object.fromEntries(new FormData(f).entries());
+  data._subject = 'Заявка с сайта Сервис-комерц33';
+  data._captcha = 'false';
+  data._template = 'table';
   if (!FORM_ENDPOINT) {
     msg.style.display = 'block';
     msg.innerHTML = 'Онлайн-заявка пока не подключена. Позвоните: <a href="tel:+79209084777">+7 920 908-47-77</a> или <a href="tel:+79209012347">+7 920 901-23-47</a>.';
@@ -68,7 +71,8 @@ document.addEventListener('submit', async (e) => {
   }
   try {
     const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
-    if (!r.ok) throw new Error(r.status);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) !== 'true') throw new Error(r.status);
     msg.style.display = 'block';
     msg.textContent = 'Спасибо! Заявка отправлена, мы свяжемся с вами.';
     f.reset();
