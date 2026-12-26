@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://roboby333-art.github.io/servis-gazel-site/sitemap.xml
